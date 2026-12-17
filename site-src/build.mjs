@@ -19,7 +19,7 @@ export const CONFIG = {
   title: 'README.md',
   subtitle: "Marcel's Cookbook",
   // Dedykacja trafia tylko do prywatnej wersji do druku (folder druk-prywatny, nie jest publikowana).
-  dedication: 'Tu będzie dedykacja dla Marcela.\n\nWpisz ją w site-src/build.mjs (CONFIG.dedication).',
+  dedication: '',
 };
 const BASE_URL = `https://${CONFIG.user}.github.io/${CONFIG.repo}/`;
 const fit = fs.existsSync(path.join(ROOT, 'fit.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'fit.json'), 'utf8')) : {};
@@ -88,11 +88,10 @@ async function a5Pages(r, { prefix, pageNo }) {
   const ingCount = r.ingredients.reduce((n, g) => n + g.items.length, 0);
   const ing = r.ingredients.map(g => `${g.group ? `<h3>${esc(g.group)}</h3>` : ''}<ul class="a5-ing${ingCount > 14 ? ' cols2' : ''}">${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('');
   const tagsHtml = `<div class="a5-tags"><span>${esc(r.origin)}</span><span>${esc(r.servings)}</span><span>${esc(r.time)}</span></div>`;
-  const orn = `<div class="a5-orn">${singleTile(ordered.indexOf(r) + 1)}</div>`;
   const srcShort = r.source.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
   const q = await qr(r.source.url);
   const p1 = `<section class="a5 p1 cat-${r.category}" style="${fsStyle(r, 1)}">
-    <header class="a5-head">${orn}<div class="a5-kicker">${esc(cat.name)} · ${String(r.n).padStart(2, '0')}/${String(total).padStart(2, '0')}</div><h1>${esc(r.title)}</h1>${tagsHtml}</header>
+    <header class="a5-head"><div class="a5-kicker">${esc(cat.name)} · ${String(r.n).padStart(2, '0')}/${String(total).padStart(2, '0')}</div><h1>${esc(r.title)}</h1>${tagsHtml}</header>
     <figure class="a5-photo"><img src="${imgSrc(prefix, r)}" alt=""></figure>
     <div class="a5-body"><p class="a5-intro">${esc(r.intro)}</p><h2>Składniki</h2>${ing}</div>
     <footer class="a5-foot"><span>README.md · Marcel's Cookbook</span><span class="pg">${pageNo ?? '1/2'}</span></footer>
@@ -221,9 +220,9 @@ async function bookHtml({ prefix, dedication, rich }) {
   const siteQr = await qr(BASE_URL, { ec: 'M' });
   const cover = `<section class="a5 cover"><div class="band">${tileBanner(4, 2, { size: 100, gap: 8 })}</div>
     <div class="mid"><div class="k">Zbiór przepisów</div><h1 class="big">README<span class="md">.md</span></h1><div class="sub">Marcel's Cookbook</div>
-    <div class="qrbox"><div class="qr">${siteQr}</div><p><b>Cała książka w telefonie</b>Zeskanuj kod, żeby otworzyć przepisy online.</p></div></div><div class="zig"></div></section>`;
-  const ded = dedication ? `<section class="a5 ded"><div class="orn">${singleTile(3)}</div><div class="t">Dla Marcela</div><p>${esc(dedication)}</p></section>` : '';
-  const firstRecipePage = dedication ? 4 : 3;
+    <div class="qrbox"><div class="qr">${siteQr}</div><p>wersja mobilna</p></div></div><div class="zig"></div></section>`;
+  const ded = `<section class="a5 cover ded-page"><div class="band">${tileBanner(4, 2, { size: 100, gap: 8, offset: 3 })}</div><div class="mid">${dedication ? `<p class="ded-text">${esc(dedication)}</p>` : ''}</div><div class="zig"></div></section>`;
+  const firstRecipePage = 4;
   let toc = '', pg = firstRecipePage;
   const pages = [];
   for (const c of byCat) {
@@ -237,17 +236,14 @@ async function bookHtml({ prefix, dedication, rich }) {
   }
   const tocPage = `<section class="a5 toc"><header class="a5-head"><div class="a5-kicker">README.md</div><h1>Spis treści</h1></header>
     <div class="a5-body">${toc}</div>
-    <footer class="a5-foot"><span>README.md · Marcel's Cookbook</span><span class="pg">${dedication ? 3 : 2}</span></footer></section>`;
-  const credits = `<section class="a5 toc"><header class="a5-head"><div class="a5-kicker">README.md</div><h1>Źródła</h1></header>
-    <div class="a5-body"><ul class="toc-list">${ordered.map(r => `<li><b>${esc(r.title)}</b><span class="d"></span><span class="o">${esc(r.source.name)}</span></li>`).join('')}</ul>
-    <p class="a5-intro" style="margin-top:5mm">Przepisy zostały ujednolicone do wspólnego układu. Oryginały (z autorami i zdjęciami) znajdziesz pod kodem QR przy każdym przepisie.</p></div>
-    <footer class="a5-foot"><div class="qr">${siteQr}</div><div class="src"><b>Wersja online</b><i>${esc(BASE_URL.replace(/^https:\/\//, ''))}</i></div><span class="pg">${pg}</span></footer></section>`;
+    <footer class="a5-foot"><span>README.md · Marcel's Cookbook</span><span class="pg">3</span></footer></section>`;
+  const credits = `<section class="a5 cover back"><div class="band">${tileBanner(4, 2, { size: 100, gap: 8, offset: 11 })}</div><div class="mid"><h1 class="big smile">Smacznego!</h1></div><div class="zig"></div></section>`;
   return [cover, ded, tocPage, ...pages, credits].join('\n');
 }
 
 async function writeBook() {
   const css = `@page { size: 148mm 210mm; margin: 0 } .a5 { break-after: page; page-break-after: always } body { margin: 0; background: #fff }`;
-  const pub = await bookHtml({ prefix: '', dedication: null });
+  const pub = await bookHtml({ prefix: '', dedication: CONFIG.dedication });
   fs.writeFileSync(path.join(OUT, '_book.html'), layout({ title: 'Książka', desc: '', prefix: '', body: `<div class="print-root m-color" id="root">${pub}</div>`, inlineStyle: css + '.print-root{display:block!important}', script: false }).replace('@page { size: A4 landscape; margin: 0 }', ''));
   fs.mkdirSync(PRIV, { recursive: true });
   const priv = await bookHtml({ prefix: '../docs/', dedication: CONFIG.dedication, rich: true });

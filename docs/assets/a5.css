@@ -28,8 +28,8 @@
 .m-eco .a5-photo { display: none; }
 .a5-body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 .a5 .a5-intro { margin: 0 0 3mm; font-style: italic; }
-.a5 h2 { margin: 0 0 1.6mm; font: 800 1.25em 'Fraunces Variable', serif; display: flex; align-items: center; gap: 2mm; }
-.a5 h2::before { content: ''; width: 2.6mm; height: 2.6mm; background: var(--cat); border: .35mm solid var(--ink); transform: rotate(45deg); flex: none; }
+.a5 h2 { padding: .7mm 0 .7mm .7mm; margin: 0 0 1.2mm; font: 800 1.25em 'Fraunces Variable', serif; display: flex; align-items: center; gap: 2mm; }
+.a5 h2::before { content: ''; width: 2.6mm; height: 2.6mm; margin-right: .6mm; background: var(--cat); border: .35mm solid var(--ink); transform: rotate(45deg); flex: none; }
 .m-eco .a5 h2::before { background: #fff; }
 .a5 h3 { margin: 2.4mm 0 .8mm; font: 600 .74em 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
 .a5 ul.a5-ing { list-style: none; margin: 0; padding: 0; }
@@ -76,11 +76,12 @@
 .cover h1.big .md { display: inline-block; font: 800 .5em 'JetBrains Mono', monospace; letter-spacing: -.04em; color: var(--ink); background: #FFB81C; border: .7mm solid var(--ink); border-radius: 3mm; padding: 0 2mm .6mm; margin-left: 1mm; transform: rotate(-3deg); vertical-align: .35em; }
 .m-eco .cover h1.big .md { background: #fff; }
 .cover .sub { margin-top: 4mm; font: 500 1.35em 'JetBrains Mono', monospace; }
-.cover .qrbox { margin: 8mm 0 0; display: flex; align-items: center; gap: 4mm; text-align: left; background: #fff; border: .7mm solid var(--ink); border-radius: 4mm; padding: 3mm 4mm; }
-.cover .qrbox .qr { width: 26mm; height: 26mm; }
+.cover .qrbox { margin: 9mm 0 0; display: flex; flex-direction: column; align-items: center; }
+.cover .qrbox .qr { width: 36mm; height: 36mm; background: #fff; border: .7mm solid var(--ink); border-radius: 3.5mm; padding: 3.2mm; box-sizing: border-box; }
 .cover .qrbox .qr svg { width: 100%; height: 100%; display: block; }
-.cover .qrbox p { margin: 0; font-size: .95em; max-width: 38mm; }
-.cover .qrbox b { font-family: 'Fraunces Variable', serif; font-size: 1.1em; display: block; margin-bottom: 1mm; }
+.cover .qrbox p { margin: 2.5mm 0 0; font: 400 1em 'DM Sans', sans-serif; }
+.back h1.smile { font-size: 3.4em; margin: 0; }
+.ded-page .ded-text { max-width: 90mm; font: italic 400 1.25em/1.5 'Fraunces Variable', serif; margin: 0; white-space: pre-line; }
 .cover .zig { height: 6mm; flex: none; background: linear-gradient(135deg, #E5322D 25%, transparent 25%) -3mm 0, linear-gradient(225deg, #E5322D 25%, transparent 25%) -3mm 0, #fff; background-size: 6mm 6mm; border-top: .5mm solid var(--ink); }
 .m-eco .cover .zig { background: repeating-linear-gradient(90deg, #000 0 .5mm, #fff .5mm 3mm); }
 
