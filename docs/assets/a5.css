@@ -1,0 +1,109 @@
+/* Układ stron A5 (148×210 mm). Używany w arkuszach A4 do złożenia i w książce PDF.
+   Tryby (klasa na .print-root): m-color (kolorowe akcenty na białym), m-eco (czarno-biały, mało tuszu),
+   m-rich (tylko prywatna wersja do laminowania: kolorowe tła). */
+.a5 {
+  --ink: #2B1A3D; --cat: #E5322D; --cat-soft: #FFD9D2;
+  width: 148mm; height: 210mm; position: relative; overflow: hidden; box-sizing: border-box;
+  display: flex; flex-direction: column; background: #fff; color: var(--ink);
+  font-family: 'DM Sans', sans-serif; line-height: 1.38; padding: 10mm 11mm 9mm;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.a5.cat-zupy { --cat: #FFB81C; --cat-soft: #FFE9A8; }
+.a5.cat-dania-glowne { --cat: #E5322D; --cat-soft: #FFD0C8; }
+.a5.cat-dodatki { --cat: #0F8B8D; --cat-soft: #BFE9E4; }
+.a5.cat-salatki { --cat: #FF9DB5; --cat-soft: #FFD6E0; }
+.m-color .a5 { font-size: var(--fs-color, 10pt); }
+.m-eco .a5 { font-size: var(--fs-eco, 10pt); --cat: #000; --cat-soft: #fff; }
+
+.a5-head { flex: none; padding-bottom: 3mm; margin-bottom: 4mm; border-bottom: 0.7mm solid var(--ink); position: relative; }
+.m-color .a5-head { border-bottom: 1.8mm solid var(--cat); }
+.a5-kicker { font: 600 0.72em 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+.a5 h1 { margin: 1.2mm 0 2mm; font: 800 2.15em/1.04 'Fraunces Variable', serif; letter-spacing: -.02em; }
+.a5.p2 h1 { font-size: 1.35em; margin-bottom: 0; }
+.a5-tags { display: flex; flex-wrap: wrap; gap: 1.6mm; }
+.a5-tags span { font: 500 .78em 'JetBrains Mono', monospace; border: .35mm solid var(--ink); border-radius: 99mm; padding: .2mm 2.2mm; background: #fff; }
+.m-color .a5-tags span { background: var(--cat-soft); }
+.a5-photo { flex: none; height: 56mm; margin: 0 0 4mm; border: .5mm solid var(--ink); border-radius: 3mm; overflow: hidden; }
+.a5-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.m-eco .a5-photo { display: none; }
+.a5-body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.a5 .a5-intro { margin: 0 0 3mm; font-style: italic; }
+.a5 h2 { margin: 0 0 1.6mm; font: 800 1.25em 'Fraunces Variable', serif; display: flex; align-items: center; gap: 2mm; }
+.a5 h2::before { content: ''; width: 2.6mm; height: 2.6mm; background: var(--cat); border: .35mm solid var(--ink); transform: rotate(45deg); flex: none; }
+.m-eco .a5 h2::before { background: #fff; }
+.a5 h3 { margin: 2.4mm 0 .8mm; font: 600 .74em 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+.a5 ul.a5-ing { list-style: none; margin: 0; padding: 0; }
+.a5 ul.a5-ing.cols2 { columns: 2; column-gap: 5mm; }
+.a5 ul.a5-ing li { position: relative; padding: .5mm 0 .5mm 5.4mm; break-inside: avoid; }
+.a5 ul.a5-ing li::before { content: ''; position: absolute; left: 0; top: 1.2mm; width: 3mm; height: 3mm; border: .35mm solid var(--ink); border-radius: .7mm; background: #fff; }
+.a5 ol.a5-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.a5 ol.a5-steps li { counter-increment: s; position: relative; padding: 0 0 2.2mm 8mm; }
+.a5 ol.a5-steps li::before { content: counter(s); position: absolute; left: 0; top: -.3mm; width: 5.6mm; height: 5.6mm; border: .4mm solid var(--ink); border-radius: 50%; display: grid; place-items: center; font: 800 .95em 'Fraunces Variable', serif; background: var(--cat); line-height: 1; }
+.m-eco .a5 ol.a5-steps li::before { background: #fff; }
+.a5 .a5-tips { margin-top: 1.5mm; padding: 2.2mm 3mm; border: .4mm solid var(--ink); border-radius: 2.5mm; background: var(--cat-soft); }
+.m-eco .a5 .a5-tips { border-style: dashed; background: #fff; }
+.a5 .a5-tips b { font: 800 1em 'Fraunces Variable', serif; }
+.a5 .a5-tips ul { margin: .6mm 0 0; padding-left: 4mm; }
+.a5 .notes { flex: 1 1 0; min-height: 0; margin-top: 2mm; overflow: hidden;
+  background: repeating-linear-gradient(transparent 0 6.4mm, rgba(43,26,61,.28) 6.4mm 6.7mm); position: relative; }
+.a5 .notes span { position: absolute; top: 0; left: 0; font: 600 .7em 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; background: #fff; padding-right: 2mm; }
+.a5-foot { flex: none; display: flex; align-items: center; gap: 3mm; margin-top: 3mm; padding-top: 2.4mm; border-top: .3mm solid var(--ink); font: 500 .72em 'JetBrains Mono', monospace; }
+.a5-foot .qr { width: 15mm; height: 15mm; flex: none; }
+.a5-foot .qr svg { width: 100%; height: 100%; display: block; }
+.a5-foot .src { flex: 1; min-width: 0; line-height: 1.3; }
+.a5-foot .src b { display: block; font-family: 'DM Sans', sans-serif; font-size: 1.15em; }
+.a5-foot .src i { font-style: normal; word-break: break-all; opacity: .8; }
+.a5-foot .pg { margin-left: auto; font-weight: 700; }
+.a5-orn { position: absolute; right: -9mm; top: -9mm; width: 30mm; height: 30mm; opacity: .95; }
+.m-eco .a5-orn { display: none; }
+
+/* wersja prywatna: kolorowe tła */
+.m-rich .a5 { background: #FFF3DF; }
+.m-rich .a5-head { background: var(--cat); margin: -10mm -11mm 4mm; padding: 10mm 11mm 4mm; border-bottom: .8mm solid var(--ink); }
+.m-rich .a5-tags span { background: #FFFAF0; }
+.m-rich .a5 ul.a5-ing li::before { background: #FFFAF0; }
+.m-rich .a5-foot { border-top-color: var(--ink); }
+
+/* strony specjalne: okładka, dedykacja, spis treści */
+.a5.cover { padding: 0; background: #FFF3DF; justify-content: flex-start; }
+.m-eco .a5.cover { background: #fff; }
+.cover .band { height: 70mm; border-bottom: .8mm solid var(--ink); background: var(--ink); overflow: hidden; }
+.cover .band svg { width: 100%; height: 100%; display: block; }
+.cover .mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6mm 10mm 0; }
+.cover .k { font: 600 .75em 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; }
+.cover h1.big { margin: 2mm 0 0; font: 900 3.6em/.92 'Fraunces Variable', serif; letter-spacing: -.035em; color: #E5322D; }
+.m-eco .cover h1.big { color: #000; }
+.cover h1.big .md { display: inline-block; font: 800 .5em 'JetBrains Mono', monospace; letter-spacing: -.04em; color: var(--ink); background: #FFB81C; border: .7mm solid var(--ink); border-radius: 3mm; padding: 0 2mm .6mm; margin-left: 1mm; transform: rotate(-3deg); vertical-align: .35em; }
+.m-eco .cover h1.big .md { background: #fff; }
+.cover .sub { margin-top: 4mm; font: 500 1.35em 'JetBrains Mono', monospace; }
+.cover .qrbox { margin: 8mm 0 0; display: flex; align-items: center; gap: 4mm; text-align: left; background: #fff; border: .7mm solid var(--ink); border-radius: 4mm; padding: 3mm 4mm; }
+.cover .qrbox .qr { width: 26mm; height: 26mm; }
+.cover .qrbox .qr svg { width: 100%; height: 100%; display: block; }
+.cover .qrbox p { margin: 0; font-size: .95em; max-width: 38mm; }
+.cover .qrbox b { font-family: 'Fraunces Variable', serif; font-size: 1.1em; display: block; margin-bottom: 1mm; }
+.cover .zig { height: 6mm; flex: none; background: linear-gradient(135deg, #E5322D 25%, transparent 25%) -3mm 0, linear-gradient(225deg, #E5322D 25%, transparent 25%) -3mm 0, #fff; background-size: 6mm 6mm; border-top: .5mm solid var(--ink); }
+.m-eco .cover .zig { background: repeating-linear-gradient(90deg, #000 0 .5mm, #fff .5mm 3mm); }
+
+.a5.ded { justify-content: center; align-items: center; text-align: center; }
+.ded .t { font: 800 2em 'Fraunces Variable', serif; margin-bottom: 8mm; }
+.ded p { max-width: 90mm; font: italic 400 1.25em/1.5 'Fraunces Variable', serif; margin: 0; white-space: pre-line; }
+.ded .orn { width: 30mm; height: 30mm; margin-bottom: 8mm; }
+.m-eco .ded .orn { display: none; }
+
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list h3 { margin: 4mm 0 1mm; }
+.toc-list li { display: flex; align-items: baseline; gap: 2mm; padding: .9mm 0; }
+.toc-list li .d { flex: 1; border-bottom: .4mm dotted var(--ink); transform: translateY(-1mm); }
+.toc-list li .o { font: 500 .78em 'JetBrains Mono', monospace; opacity: .7; }
+.toc-list li b { font-weight: 700; }
+.toc-list li .p { font: 700 .95em 'JetBrains Mono', monospace; }
+
+/* arkusz A4 poziomo = dwie strony A5; po złożeniu na pół wychodzi jedna kartka A5 */
+.sheet { width: 297mm; height: 210mm; display: flex; break-after: page; page-break-after: always; overflow: hidden; }
+.sheet .a5 + .a5 { border-left: .25mm dashed #888; }
+.sheet .a5 + .a5 { padding-left: 11mm; }
+
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
