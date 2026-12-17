@@ -43,6 +43,7 @@ export const recipes = [
       'Zupa wyjdzie też na samym wrzątku lub tylko z kombu, ale będzie miała mniej głęboki smak.',
       'Klasyczne, twardsze tofu podgrzewaj w zupie chwilę dłużej, jeszcze przed dodaniem pasty.',
       'Nie gotuj zupy po dodaniu miso i nie podgrzewaj jej ponownie.',
+      'Razem z wakame możesz dodać garść młodego szpinaku. W sklepach najczęściej jest pasta awase (mieszanka past), ale możesz użyć też białej (shiro) lub czerwonej (aka).',
     ],
     source: { url: 'https://aniagotuje.pl/przepis/zupa-miso', name: 'AniaGotuje.pl' },
   },
@@ -114,14 +115,16 @@ export const recipes = [
       ]},
     ],
     steps: [
-      'Do garnka wlej wodę, dodaj składniki bulionu (bez sosu sojowego, anyżu i chili) i gotuj 45 minut.',
-      'Przecedź bulion przez sito. Dopraw sosem sojowym, anyżem i chili, po czym gotuj jeszcze chwilę.',
+      'Do garnka wlej wodę, dodaj składniki bulionu (bez sosu sojowego, pasty miso, anyżu i chili) i gotuj 45 minut.',
+      'Przecedź bulion przez sito. Dopraw sosem sojowym, pastą miso, anyżem i chili, po czym gotuj jeszcze chwilę.',
       'Ugotuj makaron i wakame według wskazówek na opakowaniach.',
       'Ugotuj jajka na twardo, ok. 9 minut od zagotowania wody.',
       'Do głębokich misek nałóż pak choi, rzepę, wakame, tofu, połówki jajek i makaron.',
       'Zalej gorącym bulionem i posyp szczypiorkiem.',
     ],
-    tips: [],
+    tips: [
+      'Oryginał nie podaje, kiedy dodać pastę miso, więc dodajemy ją przy doprawianiu bulionu. Nie gotuj jej długo.',
+    ],
     source: { url: 'https://houseofasia.pl/przepis/ramen-z-tofu-i-wakame/', name: 'House of Asia' },
   },
 
