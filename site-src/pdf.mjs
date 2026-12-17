@@ -14,5 +14,4 @@ async function make(file, classes, out) {
 }
 await make(path.join(ROOT, 'docs/_book.html'), 'm-color', path.join(ROOT, 'docs/pdf/README.md-kolor.pdf'));
 await make(path.join(ROOT, 'docs/_book.html'), 'm-eco', path.join(ROOT, 'docs/pdf/README.md-czarno-biala.pdf'));
-await make(path.join(ROOT, 'druk-prywatny/_ksiazka.html'), 'm-color m-rich', path.join(ROOT, 'druk-prywatny/README.md-do-laminowania.pdf'));
 await browser.close();

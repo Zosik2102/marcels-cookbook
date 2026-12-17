@@ -150,10 +150,8 @@ async function indexPage() {
     <div class="kicker">Zbiór sprawdzonych przepisów</div>
     <h1 class="title">README<span class="md">.md</span></h1>
     <p class="subtitle">Marcel's Cookbook</p>
-    <p class="lead">${recipes.length} przepisów: zupy, dania główne, dodatki i sałatki. Wybierz coś, zaznaczaj składniki na telefonie i gotuj.</p>
     <div class="book-box">
       <h2>Cała książka do druku</h2>
-      <p>Wszystkie przepisy w jednym PDF-ie w formacie A5, po jednej kartce na przepis (dwie strony).</p>
       <div class="btns">
         <a class="btn primary" href="pdf/README.md-kolor.pdf">${ui.book}Kolorowa (PDF)</a>
         <a class="btn" href="pdf/README.md-czarno-biala.pdf">${ui.print}Czarno-biała, oszczędna (PDF)</a>
@@ -221,7 +219,7 @@ async function bookHtml({ prefix, dedication, rich }) {
   const cover = `<section class="a5 cover"><div class="band">${tileBanner(4, 2, { size: 100, gap: 8 })}</div>
     <div class="mid"><div class="k">Zbiór przepisów</div><h1 class="big">README<span class="md">.md</span></h1><div class="sub">Marcel's Cookbook</div>
     <div class="qrbox"><div class="qr">${siteQr}</div><p>wersja mobilna</p></div></div><div class="zig"></div></section>`;
-  const ded = `<section class="a5 cover ded-page"><div class="band">${tileBanner(4, 2, { size: 100, gap: 8, offset: 3 })}</div><div class="mid">${dedication ? `<p class="ded-text">${esc(dedication)}</p>` : ''}</div><div class="zig"></div></section>`;
+  const ded = `<section class="a5 cover ded-page"><div class="mid">${dedication ? `<p class="ded-text">${esc(dedication)}</p>` : ''}</div><div class="zig"></div></section>`;
   const firstRecipePage = 4;
   let toc = '', pg = firstRecipePage;
   const pages = [];
@@ -237,7 +235,7 @@ async function bookHtml({ prefix, dedication, rich }) {
   const tocPage = `<section class="a5 toc"><header class="a5-head"><div class="a5-kicker">README.md</div><h1>Spis treści</h1></header>
     <div class="a5-body">${toc}</div>
     <footer class="a5-foot"><span>README.md · Marcel's Cookbook</span><span class="pg">3</span></footer></section>`;
-  const credits = `<section class="a5 cover back"><div class="band">${tileBanner(4, 2, { size: 100, gap: 8, offset: 11 })}</div><div class="mid"><h1 class="big smile">Smacznego!</h1></div><div class="zig"></div></section>`;
+  const credits = `<section class="a5 cover backcover"><div class="band">${tileBanner(4, 2, { size: 100, gap: 8 })}</div><div class="mid"><h1 class="big smile">Smacznego!</h1></div><div class="zig"></div></section>`;
   return [cover, ded, tocPage, ...pages, credits].join('\n');
 }
 
@@ -245,9 +243,6 @@ async function writeBook() {
   const css = `@page { size: 148mm 210mm; margin: 0 } .a5 { break-after: page; page-break-after: always } body { margin: 0; background: #fff }`;
   const pub = await bookHtml({ prefix: '', dedication: CONFIG.dedication });
   fs.writeFileSync(path.join(OUT, '_book.html'), layout({ title: 'Książka', desc: '', prefix: '', body: `<div class="print-root m-color" id="root">${pub}</div>`, inlineStyle: css + '.print-root{display:block!important}', script: false }).replace('@page { size: A4 landscape; margin: 0 }', ''));
-  fs.mkdirSync(PRIV, { recursive: true });
-  const priv = await bookHtml({ prefix: '../docs/', dedication: CONFIG.dedication, rich: true });
-  fs.writeFileSync(path.join(PRIV, '_ksiazka.html'), layout({ title: 'Książka (prywatna)', desc: '', prefix: '../docs/', body: `<div class="print-root m-color m-rich" id="root">${priv}</div>`, inlineStyle: css + '.print-root{display:block!important}', script: false }).replace('@page { size: A4 landscape; margin: 0 }', ''));
 }
 
 async function pwa() {
