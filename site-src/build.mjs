@@ -260,7 +260,7 @@ async function pwa() {
     icons: [{ src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
   }, null, 1));
   const files = [];
-  (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else if (!/\.(pdf)$|^_|sw\.js$/.test(f.name)) files.push(path.relative(OUT, p).replace(/\\/g, '/')); } })(OUT);
+  (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else if (!/\.(pdf)$|^[_.]|sw\.js$/.test(f.name)) files.push(path.relative(OUT, p).replace(/\\/g, '/')); } })(OUT);
   const sw = fs.readFileSync(path.join(SRC, 'sw.js'), 'utf8').replace('__FILES__', JSON.stringify(files.map(f => f.endsWith('index.html') ? f.replace(/index\.html$/, '') || './' : f))).replace('__VER__', String(Date.now()));
   fs.writeFileSync(path.join(OUT, 'sw.js'), sw);
 }
