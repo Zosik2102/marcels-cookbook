@@ -109,3 +109,7 @@
   html, body { background: #fff !important; margin: 0 !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+.ded-text .red { color: #E5322D; }
+.m-eco .ded-text .red { color: #000; }
+.roman .ded-text { font-style: normal; }
