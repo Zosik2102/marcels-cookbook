@@ -19,7 +19,8 @@ export const CONFIG = {
   title: 'README.md',
   subtitle: "Marcel's Cookbook",
   // Dedykacja trafia tylko do prywatnej wersji do druku (folder druk-prywatny, nie jest publikowana).
-  dedication: '',
+  // Dedykacja (druga strona książki). Przedostatnia strona zostaje pusta, żeby liczba stron była parzysta.
+  dedication: 'Hej hej!\n\nMam nadzieję, że składniki, które wybrałam nie są totalnie z dupy i mogą Ci się do czegoś przydać. Jak dobrze wiesz taka kuchnia to się są moje smaki, więc nie byłam pewna co faktycznie będzie fajne i przydatne ale rzucam Ci to jako wyzwanie! Zrób z tego coś smacznego i mam nadzieję, że wyjdzie z tego dobry obiadek, a przynajmniej fun w kuchni przy gotowaniu. W ramach inspiracji podrzucam Ci kilka przepisów, które zawierają Crispy Chilly Oil, płatki chilli gochugaru lub suszone wodorosty wakame.\n\nBaw się dobrze i smacznego!\n\nZosia\nSecret Santa 2026',
 };
 const BASE_URL = `https://${CONFIG.user}.github.io/${CONFIG.repo}/`;
 const fit = fs.existsSync(path.join(ROOT, 'fit.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'fit.json'), 'utf8')) : {};
@@ -219,7 +220,8 @@ async function bookHtml({ prefix, dedication, rich }) {
   const cover = `<section class="a5 cover"><div class="band">${tileBanner(4, 2, { size: 100, gap: 8 })}</div>
     <div class="mid"><div class="k">Zbiór przepisów</div><h1 class="big">README<span class="md">.md</span></h1><div class="sub">Marcel's Cookbook</div>
     <div class="qrbox"><div class="qr">${siteQr}</div><p>wersja mobilna</p></div></div><div class="zig"></div></section>`;
-  const ded = `<section class="a5 cover ded-page"><div class="mid">${dedication ? `<p class="ded-text">${esc(dedication)}</p>` : ''}</div><div class="zig"></div></section>`;
+  const dedPage = txt => `<section class="a5 cover ded-page"><div class="mid">${txt ? `<p class="ded-text">${esc(txt)}</p>` : ''}</div><div class="zig"></div></section>`;
+  const ded = dedPage(dedication), dedBlank = dedPage('');
   const firstRecipePage = 5; // 1 okładka, 2 dedykacja, 3 spis, 4 notatki, potem przepisy po 2 strony (każdy przepis na jednej kartce w druku dwustronnym)
   let toc = '', pg = firstRecipePage;
   const pages = [];
@@ -237,7 +239,7 @@ async function bookHtml({ prefix, dedication, rich }) {
     <footer class="a5-foot"><span>README.md · Marcel's Cookbook</span><span class="pg">3</span></footer></section>`;
   const credits = `<section class="a5 cover backcover"><div class="band">${tileBanner(4, 2, { size: 100, gap: 8 })}</div><div class="mid"><h1 class="big smile">Smacznego!</h1></div><div class="zig"></div></section>`;
   const notes = `<section class="a5 toc"><header class="a5-head"><div class="a5-kicker">README.md</div><h1>Notatki</h1></header><div class="a5-body"><div class="notes" style="margin-top:0"></div></div><footer class="a5-foot"><span>README.md · Marcel's Cookbook</span><span class="pg">4</span></footer></section>`;
-  return [cover, ded, tocPage, notes, ...pages, ded, credits].join('\n');
+  return [cover, ded, tocPage, notes, ...pages, dedBlank, credits].join('\n');
 }
 
 async function writeBook() {

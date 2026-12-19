@@ -1,12 +1,14 @@
 // Podgląd stron książki jako PNG (do kontroli wyglądu): node site-src/shots.mjs <klasy> <katalog> <indeksy...>
 import puppeteer from 'puppeteer-core';
+import * as nodefs from 'fs';
+const BROWSER = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => nodefs.existsSync(p));
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [classes, outDir, ...idx] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
-const b = await puppeteer.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
+const b = await puppeteer.launch({ executablePath: BROWSER, headless: true });
 const p = await b.newPage();
 await p.setViewport({ width: 560, height: 794, deviceScaleFactor: 1.5 });
 await p.goto(pathToFileURL(path.join(ROOT, 'docs/_book.html')).href, { waitUntil: 'networkidle0' });

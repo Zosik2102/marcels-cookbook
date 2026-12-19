@@ -1,9 +1,11 @@
 // Dobiera rozmiar czcionki tak, żeby każda strona A5 mieściła się bez ucinania. Zapisuje fit.json.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url';
 import puppeteer from 'puppeteer-core';
+import * as nodefs from 'fs';
+const BROWSER = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => nodefs.existsSync(p));
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
-const browser = await puppeteer.launch({ executablePath: EDGE, headless: true });
+
+const browser = await puppeteer.launch({ executablePath: BROWSER, headless: true });
 const page = await browser.newPage();
 await page.goto(pathToFileURL(path.join(ROOT, 'docs/_book.html')).href, { waitUntil: 'networkidle0' });
 await page.evaluate(() => document.fonts.ready);
