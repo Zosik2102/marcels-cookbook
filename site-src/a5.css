@@ -82,7 +82,7 @@
 .cover .qrbox p { margin: 2.5mm 0 0; font: 400 1em 'DM Sans', sans-serif; }
 .backcover h1.smile { font-size: 3.4em; margin: 0; }
 .ded-page .mid { padding: 8mm 14mm; }
-.ded-page .ded-text { max-width: 108mm; font: italic 400 1.12em/1.5 'Fraunces Variable', serif; margin: 0; white-space: pre-line; text-align: center; text-wrap: pretty; }
+.ded-page .ded-text { max-width: 108mm; font: normal 400 1.12em/1.5 'Fraunces Variable', serif; margin: 0; white-space: pre-line; text-align: center; text-wrap: pretty; }
 .cover .zig { height: 6mm; flex: none; background: linear-gradient(135deg, #E5322D 25%, transparent 25%) -3mm 0, linear-gradient(225deg, #E5322D 25%, transparent 25%) -3mm 0, #fff; background-size: 6mm 6mm; border-top: .5mm solid var(--ink); }
 .m-eco .cover .zig { background: repeating-linear-gradient(90deg, #000 0 .5mm, #fff .5mm 3mm); }
 

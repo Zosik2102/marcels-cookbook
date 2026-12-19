@@ -220,7 +220,7 @@ async function bookHtml({ prefix, dedication, rich }) {
   const cover = `<section class="a5 cover"><div class="band">${tileBanner(4, 2, { size: 100, gap: 8 })}</div>
     <div class="mid"><div class="k">Zbiór przepisów</div><h1 class="big">README<span class="md">.md</span></h1><div class="sub">Marcel's Cookbook</div>
     <div class="qrbox"><div class="qr">${siteQr}</div><p>wersja mobilna</p></div></div><div class="zig"></div></section>`;
-  const dedPage = txt => `<section class="a5 cover ded-page"><div class="mid">${txt ? `<p class="ded-text">${esc(txt).replace(/Hej hej!|Secret Santa 2026/g, m => `<span class="red">${m}</span>`)}</p>` : ''}</div><div class="zig"></div></section>`;
+  const dedPage = txt => `<section class="a5 cover ded-page"><div class="mid">${txt ? `<p class="ded-text">${esc(txt).replace(/Secret Santa 2026/g, m => `<span class="red">${m}</span>`)}</p>` : ''}</div><div class="zig"></div></section>`;
   const ded = dedPage(dedication), dedBlank = dedPage('');
   const firstRecipePage = 5; // 1 okładka, 2 dedykacja, 3 spis, 4 notatki, potem przepisy po 2 strony (każdy przepis na jednej kartce w druku dwustronnym)
   let toc = '', pg = firstRecipePage;
